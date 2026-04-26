@@ -1,0 +1,166 @@
+{
+  "admins": [
+    "vinjamurihemavignesh@gmail.com"
+  ],
+  "blocks": [
+    {
+      "id": "it-block",
+      "name": "IT Block",
+      "image": "assets/Dr. V. L. Dutt Block.jpg",
+      "rooms": [
+        {
+          "id": "lab-304",
+          "name": "Lab 304",
+          "stories": [
+            {
+              "author": "The Midnight Coder",
+              "content": "In the quiet stillness of Lab 304 at 3 AM, the only company I had was the blinking green lights of the routers. It's where I finally cracked the logic for my first large-scale project. The ghosts of debugged code still haunt these terminals.",
+              "timestamp": "2024-03-15T10:00:00Z",
+              "realIdentity": "ID: 218W1A0501"
+            },
+            {
+              "author": "Final Year Student",
+              "content": "Submission week and memories of shared pizzas on this floor. Truly the heart of our engineering journey.",
+              "timestamp": "2024-04-10T14:30:00Z",
+              "realIdentity": "ID: 208W1A0542"
+            }
+          ]
+        },
+        {
+          "id": "room-102",
+          "name": "Room 102",
+          "stories": [
+            {
+              "author": "Anonymous",
+              "content": "The view from the back window of Room 102 during sunset is underrated. Many poems were written in the margins of my math notebook here.",
+              "timestamp": "2024-02-20T17:45:00Z",
+              "realIdentity": "ID: 228W1A0599"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-block",
+      "name": "Mechanical Block",
+      "image": "assets/Mechanical Engineering.jpg",
+      "rooms": [
+        {
+          "id": "workshop-a",
+          "name": "Workshop A",
+          "stories": [
+            {
+              "author": "MetalHead",
+              "content": "The smell of grease and the sound of the lathe machines. Workshop A isn't just a lab; it's where we learned that theory is nothing without execution.",
+              "timestamp": "2023-11-05T09:15:00Z",
+              "realIdentity": "ID: 218W1A0305"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canteen",
+      "name": "The Canteen",
+      "image": "assets/Canteen And Industry Relations & Placements Office.webp",
+      "rooms": [
+        {
+          "id": "central-hub",
+          "name": "Central Hub",
+          "stories": [
+            {
+              "author": "Foodie-Eng",
+              "content": "The samosas here have witnessed more project meetings than our HOD's office. If these tables could talk, they'd tell you about every exam stress and every post-exam relief.",
+              "timestamp": "2024-01-12T13:00:00Z",
+              "realIdentity": "ID: 218W1A1201"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "admin-block",
+      "name": "Admin Block",
+      "image": "assets/Admin Block.jpg",
+      "rooms": []
+    },
+    {
+      "id": "library",
+      "name": "Central Library",
+      "image": "assets/Central Library.jpg",
+      "rooms": []
+    },
+    {
+      "id": "civil-block",
+      "name": "Civil Engineering",
+      "image": "assets/Civil Engineering.jpg",
+      "rooms": []
+    },
+    {
+      "id": "eee-block",
+      "name": "Electrical & Electronics",
+      "image": "assets/Electrical & Electronics Engineering Block.jpg",
+      "rooms": []
+    },
+    {
+      "id": "fountain",
+      "name": "Saraswathi Devi Fountain",
+      "image": "assets/Saraswathi Devi Fountain.jpg",
+      "rooms": []
+    },
+    {
+      "id": "sh-block",
+      "name": "Science & Humanities",
+      "image": "assets/Science & Humanities-2.jpg",
+      "rooms": []
+    },
+    {
+      "id": "statue",
+      "name": "VR Statue",
+      "image": "assets/Velagapudi Ramakrishna statue.jpg",
+      "rooms": []
+    },
+    {
+      "id": "parking",
+      "name": "Parking",
+      "image": "assets/Parking.jpg",
+      "rooms": []
+    },
+    {
+      "id": "playground",
+      "name": "Playground",
+      "image": "assets/Playground.jpg",
+      "rooms": []
+    },
+    {
+      "id": "sh-block-1",
+      "name": "Science & Humanities 1",
+      "image": "assets/Science & Humanities-1.jpg",
+      "rooms": []
+    },
+    {
+      "id": "sports-complex",
+      "name": "YV Rao Indoor Sports Complex",
+      "image": "assets/YV Rao Indoor Sports Complex.jpg",
+      "rooms": []
+    },
+    {
+      "id": "gate",
+      "name": "Main Gate",
+      "image": "assets/gate.jpg",
+      "rooms": []
+    },
+    {
+      "id": "hostels",
+      "name": "Hostels",
+      "image": "assets/hostel.png",
+      "rooms": []
+    },
+    {
+      "id": "others",
+      "name": "Others",
+      "image": "assets/others.png",
+      "rooms": []
+    }
+  ]
+}

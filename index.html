@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlotPoint | SAHE Archival Registry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="assets/plotpoint.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Executive Navigation -->
+    <nav class="glass">
+        <div class="flex items-center gap-4">
+            <img src="assets/plotpoint.png" alt="Logo" class="w-6 h-6 grayscale hover:grayscale-0 transition-all">
+            <span class="serif text-xl font-bold tracking-tight italic">PlotPoint</span>
+        </div>
+        <div class="mono opacity-30 hidden md:block">Registry Instance // Node_SAHE_2026</div>
+    </nav>
+
+    <!-- Cinematic Hero -->
+    <header class="hero">
+        <div class="text-center reveal-text">
+            <div class="mono mb-4">ACCESSING SECURE ARCHIVE</div>
+            <h1 class="serif italic">Mapping the <span class="text-gold">Invisible.</span></h1>
+            <p class="mx-auto">
+                A digital literary registry for the SAHE campus. Every coordinate is a story, preserved in the architecture of time.
+            </p>
+            
+            <div class="flex justify-center gap-6 mt-8">
+                <a href="#map-section" class="pixel-btn btn-primary">Enter Archive</a>
+                <a href="https://forms.gle/TTbFP5rHGJuETKsK8" target="_blank" class="pixel-btn px-8 border border-white/10 hover:border-gold">Register Lore</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- The Registry Interface -->
+    <main id="map-section" class="section-container">
+        
+        <!-- Tactical Grid (Populated by JS) -->
+        <section id="block-grid" class="map-grid">
+            <!-- Dynamically Populated Blocks -->
+        </section>
+
+        <!-- Room/Coordinate View -->
+        <section id="room-view" class="hidden space-y-24">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/5 pb-10 gap-6">
+                <div class="flex items-center gap-8">
+                    <button onclick="goBack()" class="w-14 h-14 glass flex items-center justify-center hover:border-gold transition-all group">
+                        <svg class="w-5 h-5 text-gold group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    </button>
+                    <h2 id="selected-block-name" class="serif text-6xl italic"></h2>
+                </div>
+                <div class="mono text-gold/40">Data Integrity: Verified</div>
+            </div>
+            
+            <div id="room-tags" class="flex flex-wrap gap-4 scroll-mask"></div>
+            
+            <!-- Story Masonry Grid -->
+            <div id="story-display" class="masonry-container"></div>
+        </section>
+    </main>
+
+    <footer class="section-container border-t border-white/5 text-center mt-40">
+        <div class="serif text-2xl font-bold text-gold italic mb-2">PlotPoint</div>
+        <p class="mono opacity-20">Copyright © 2026 Siddhartha Academy of Higher Education // Literary Club</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
