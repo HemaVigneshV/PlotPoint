@@ -40,14 +40,18 @@ function parseCSV(csvText) {
     const lines = csvText.split('\n').slice(1);
     allStories = lines.map(line => {
         const cols = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
-        if (cols.length < 5) return null;
+        if (cols.length < 6) return null;
+        
+        let blockName = cols[3] ? cols[3].replace(/^"|"$/g, '').trim() : '';
+        let matchedBlock = blocks.find(b => b.name.toLowerCase() === blockName.toLowerCase());
+        
         return {
             timestamp: cols[0],
             email: cols[1],
-            blockId: cols[2].toLowerCase().replace(/\s+/g, '-'),
-            roomName: cols[3],
-            author: cols[4] || 'Anonymous',
-            content: cols[5]
+            author: cols[2] && cols[2].trim() !== '' ? cols[2].replace(/^"|"$/g, '').trim() : 'Anonymous',
+            blockId: matchedBlock ? matchedBlock.id : blockName.toLowerCase().replace(/\s+/g, '-'),
+            roomName: cols[4] ? cols[4].replace(/^"|"$/g, '').trim() : '',
+            content: cols[5] ? cols[5].replace(/^"|"$/g, '').replace(/""/g, '"').trim() : ''
         };
     }).filter(s => s !== null);
 }
