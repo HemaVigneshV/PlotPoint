@@ -65,7 +65,6 @@ function parseCSV(csvText) {
         
         return {
             timestamp: cols[0],
-            email: cols[1],
             author: cols[2] && cols[2].trim() !== '' ? cols[2].trim() : 'Anonymous',
             blockId: matchedBlock ? matchedBlock.id : blockName.toLowerCase().replace(/\s+/g, '-'),
             roomName: cols[4] ? cols[4].trim() : '',
