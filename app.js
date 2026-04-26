@@ -37,21 +37,39 @@ async function init() {
 }
 
 function parseCSV(csvText) {
-    const lines = csvText.split('\n').slice(1);
-    allStories = lines.map(line => {
-        const cols = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+    const rows = [];
+    let row = [];
+    let currMatch;
+    const re = /("([^"]|"")*"|[^,\n\r]*)(,|\r?\n|\r|$)/g;
+    
+    while ((currMatch = re.exec(csvText))) {
+        if (currMatch[0] === '') break;
+        let value = currMatch[1];
+        if (value.startsWith('"') && value.endsWith('"')) {
+            value = value.slice(1, -1).replace(/""/g, '"');
+        }
+        row.push(value);
+        if (currMatch[3] !== ',') {
+            if (row.some(v => v)) rows.push(row);
+            row = [];
+            if (!currMatch[3]) break;
+        }
+    }
+
+    const lines = rows.slice(1);
+    allStories = lines.map(cols => {
         if (cols.length < 6) return null;
         
-        let blockName = cols[3] ? cols[3].replace(/^"|"$/g, '').trim() : '';
+        let blockName = cols[3] ? cols[3].trim() : '';
         let matchedBlock = blocks.find(b => b.name.toLowerCase() === blockName.toLowerCase());
         
         return {
             timestamp: cols[0],
             email: cols[1],
-            author: cols[2] && cols[2].trim() !== '' ? cols[2].replace(/^"|"$/g, '').trim() : 'Anonymous',
+            author: cols[2] && cols[2].trim() !== '' ? cols[2].trim() : 'Anonymous',
             blockId: matchedBlock ? matchedBlock.id : blockName.toLowerCase().replace(/\s+/g, '-'),
-            roomName: cols[4] ? cols[4].replace(/^"|"$/g, '').trim() : '',
-            content: cols[5] ? cols[5].replace(/^"|"$/g, '').replace(/""/g, '"').trim() : ''
+            roomName: cols[4] ? cols[4].trim() : '',
+            content: cols[5] ? cols[5].trim() : ''
         };
     }).filter(s => s !== null);
 }
