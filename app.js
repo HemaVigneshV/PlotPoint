@@ -117,6 +117,15 @@ function renderRoomTags() {
     `).join('');
 }
 
+function generateUID(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = (hash << 5) - hash + str.charCodeAt(i);
+        hash |= 0;
+    }
+    return Math.abs(hash).toString(16).padStart(8, '0').toUpperCase();
+}
+
 window.selectRoom = (roomName) => {
     activeRoomName = roomName;
     renderRoomTags();
@@ -132,7 +141,7 @@ window.selectRoom = (roomName) => {
             <div class="story-content italic">"${story.content}"</div>
             <div class="flex items-center justify-between border-t border-white/5 pt-8">
                 <div class="serif text-xl font-bold opacity-80">${story.author}</div>
-                <div class="mono text-[10px] opacity-10">UID: ${story.email.split('@')[0]}</div>
+                <div class="mono text-[10px] opacity-10">UID: ${generateUID(story.email + story.timestamp)}</div>
             </div>
         </div>
     `).join('');
